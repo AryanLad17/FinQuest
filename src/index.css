@@ -1,0 +1,109 @@
+/* ─── Font imports MUST come first ─── */
+@import "@fontsource/nunito";
+@import "@fontsource/fredoka-one";
+@import "@fontsource/dm-sans";
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Fallback for Clash Display */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
+}
+
+/* ─── Base Body ─── */
+body {
+  background-color: #050508;
+  color: white;
+  overflow-x: hidden;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ─── Floating Currency Background ─── */
+.currency-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.currency-symbol {
+  position: absolute;
+  font-family: "Clash Display", "DM Sans", sans-serif;
+  font-weight: 700;
+  color: rgba(240, 192, 64, 0.06);
+  user-select: none;
+  line-height: 1;
+  animation: drift var(--drift-dur, 20s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+  animation-direction: var(--drift-dir, normal);
+}
+
+.currency-symbol.teal {
+  color: rgba(45, 212, 202, 0.05);
+}
+
+@keyframes drift {
+  0%,100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  20%      { transform: translateY(-25px) translateX(12px) rotate(4deg); }
+  40%      { transform: translateY(-8px) translateX(-18px) rotate(-2deg); }
+  60%      { transform: translateY(-35px) translateX(8px) rotate(6deg); }
+  80%      { transform: translateY(-15px) translateX(-10px) rotate(-4deg); }
+}
+
+/* ─── Glass Morphism ─── */
+.glass {
+  background: rgba(15, 15, 26, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-gold {
+  background: rgba(240, 192, 64, 0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(240, 192, 64, 0.15);
+}
+
+/* ─── 3D Card Effect ─── */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card-3d:hover {
+  transform: rotateY(3deg) rotateX(-2deg) translateZ(8px);
+  box-shadow: -8px 8px 30px rgba(0,0,0,0.4), 0 0 24px rgba(45,212,202,0.06);
+}
+
+/* ─── Progress Shimmer ─── */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%) skewX(-12deg); }
+  100% { transform: translateX(200%) skewX(-12deg); }
+}
+.animate-shimmer { animation: shimmer 2.5s infinite; }
+
+/* ─── Slide Up ─── */
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.animate-slide-up { animation: slideUp 0.35s ease-out; }
+
+/* ─── Scrollbar Hide ─── */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #050508; }
+::-webkit-scrollbar-thumb { background: #1E1E38; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #F0C040; }
+
+/* ─── Selection highlight ─── */
+::selection { background: rgba(240,192,64,0.3); color: white; }
+
+/* ─── Glow utilities ─── */
+.glow-gold { box-shadow: 0 0 30px rgba(240, 192, 64, 0.25); }
+.glow-teal { box-shadow: 0 0 30px rgba(45, 212, 202, 0.2); }
+.text-glow-gold { text-shadow: 0 0 20px rgba(240, 192, 64, 0.5); }
